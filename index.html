@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e0920;--band:#160d33;--card:#1d1342;--ink:#f3f0ff;--dim:#b9b0d9;--vi:#8b5cf6;--cy:#22d3ee;--line:#ffffff1a}
+:root{color-scheme:dark;--bg:#0a0617;--band:#110a28;--card:#170f36;--ink:#f3f0ff;--dim:#b9b0d9;--vi:#8b5cf6;--cy:#22d3ee;--line:#ffffff1a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
@@ -40,9 +40,9 @@ body{background:radial-gradient(#ffffff0a 1px,transparent 1px) 0 0/28px 28px,var
 .chip.c1{left:-26px;bottom:16%;animation-delay:-1s}.chip.c2{right:-18px;top:10%;animation-delay:-3s}.chip.c3{right:8%;bottom:-22px;animation-delay:-5s}
 @media(max-width:900px){.chip{display:none}}
 /* Launcher-Band */
-.lstrip{border-bottom:1px solid var(--line);background:#0b0718;padding:22px 0;overflow:hidden;position:relative}
+.lstrip{border-bottom:1px solid var(--line);background:#080513;padding:22px 0;overflow:hidden;position:relative}
 .lstrip::before,.lstrip::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:1;pointer-events:none}
-.lstrip::before{left:0;background:linear-gradient(90deg,#0b0718,transparent)}.lstrip::after{right:0;background:linear-gradient(270deg,#0b0718,transparent)}
+.lstrip::before{left:0;background:linear-gradient(90deg,#080513,transparent)}.lstrip::after{right:0;background:linear-gradient(270deg,#080513,transparent)}
 .lstrip p{margin:0 0 14px;text-align:center;color:var(--dim);font-size:13px;letter-spacing:1.5px;font-weight:600}
 .ltrack{display:flex;gap:14px;width:max-content;animation:nxRun 32s linear infinite}
 .ltrack span{padding:9px 18px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);font-weight:600;color:#ddd6fe;white-space:nowrap}
@@ -58,7 +58,7 @@ body{background:radial-gradient(#ffffff0a 1px,transparent 1px) 0 0/28px 28px,var
 .rows div:hover{border-color:#22d3ee55;transform:translateX(4px)}
 .rows span::before{content:"🛡️";margin-right:10px}
 /* Download-Karte */
-.dl .wrap{position:relative;max-width:900px;padding:64px 28px;border-radius:28px;background:linear-gradient(#140c2e,#140c2e) padding-box,linear-gradient(120deg,#8b5cf6,#22d3ee,#ec4899,#8b5cf6) border-box;border:2px solid transparent;background-size:100% 100%,300% 300%;animation:nxBorder 8s linear infinite;box-shadow:0 30px 90px #0008,0 0 80px #8b5cf633}
+.dl .wrap{position:relative;max-width:900px;padding:64px 28px;border-radius:28px;background:linear-gradient(#100a26,#100a26) padding-box,linear-gradient(120deg,#8b5cf6,#22d3ee,#ec4899,#8b5cf6) border-box;border:2px solid transparent;background-size:100% 100%,300% 300%;animation:nxBorder 8s linear infinite;box-shadow:0 30px 90px #0008,0 0 80px #8b5cf633}
 @keyframes nxBorder{to{background-position:0 0,300% 0}}
 .dl img{animation:nxGlow 3.5s ease-in-out infinite}
 /* Fragen */
@@ -256,9 +256,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <style>
 /* ---------- Animationen (dezent; aus bei "weniger Bewegung") ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate}
-.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.45;pointer-events:none}
 .hero::before{width:520px;height:520px;background:#7c3aed;top:-180px;left:-120px;animation:nxBlobA 16s ease-in-out infinite alternate}
-.hero::after{width:440px;height:440px;background:#0891b2;bottom:-200px;right:-80px;opacity:.45;animation:nxBlobB 19s ease-in-out infinite alternate}
+.hero::after{width:440px;height:440px;background:#0891b2;bottom:-200px;right:-80px;opacity:.36;animation:nxBlobB 19s ease-in-out infinite alternate}
 @keyframes nxBlobA{to{transform:translate(220px,120px) scale(1.15)}}
 @keyframes nxBlobB{to{transform:translate(-260px,-90px) scale(1.2)}}
 .hero img.shot{animation:nxFloat 7s ease-in-out infinite}
