@@ -290,5 +290,101 @@ nav .brand img{animation:nxGlow 3.5s ease-in-out infinite}
   setTimeout(() => els.forEach((e) => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add("in"); }), 60);
 }
 </script>
+<style>
+/* ---------- Animationen Stufe 2 ---------- */
+#nxProg{position:fixed;top:0;left:0;height:3px;width:0;z-index:999;background:linear-gradient(90deg,#8b5cf6,#22d3ee,#ec4899);box-shadow:0 0 12px #8b5cf6}
+#nxStars{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.rot{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:700;margin:-6px 0 18px;color:var(--dim);min-height:1.3em}
+.rot b{display:inline-block;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .35s,transform .35s}
+.rot b.out{opacity:0;transform:translateY(-12px)}
+.shotwrap{perspective:1200px}
+.shotwrap img.shot{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+.glow{position:relative;overflow:hidden}
+.glow::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#8b5cf633,transparent 70%)}
+.glow:hover::before{opacity:1}
+.nx-js .f.rv{transform:translateX(-60px)}.nx-js .f.rv:nth-of-type(even){transform:translateX(60px)}
+.nx-js .f.rv.in{transform:none}
+.nx-js .f.rv img.shot{transition:transform .9s cubic-bezier(.2,.7,.2,1) .15s,box-shadow .5s;transform:scale(.94) rotate(-1deg)}
+.nx-js .f.rv.in img.shot{transform:none}
+.f h3{background:linear-gradient(90deg,var(--ink) 0 50%,#67e8f9 50% 100%);background-size:200% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .6s}
+.f:hover h3{background-position:-100% 0}
+.btn{position:relative;overflow:hidden}
+.btn .rip{position:absolute;border-radius:50%;transform:scale(0);background:#ffffff66;animation:nxRip .6s ease-out forwards;pointer-events:none}
+@keyframes nxRip{to{transform:scale(4);opacity:0}}
+@media (prefers-reduced-motion:reduce){#nxStars{display:none}.shotwrap img.shot{transform:none!important}.nx-js .f.rv,.nx-js .f.rv img.shot{transform:none}}
+</style>
+<div id="nxProg"></div>
+<script>
+{
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Scroll-Fortschritt
+  const prog = document.getElementById("nxProg");
+  addEventListener("scroll", () => { const h = document.documentElement; prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; }, { passive: true });
+  // Wechselndes Wort unter der Überschrift
+  const h1 = document.querySelector(".hero h1");
+  if (h1) {
+    const words = ["Clips", "Spielzeit", "Controller", "Steam-Erfolge", "Ping", "Booster", "Wrapped"];
+    const rot = document.createElement("span"); rot.className = "rot"; rot.innerHTML = 'Für <b>' + words[0] + '</b> – und alles andere.';
+    h1.after(rot);
+    const b = rot.querySelector("b"); let i = 0;
+    if (!calm) setInterval(() => { b.classList.add("out"); setTimeout(() => { i = (i + 1) % words.length; b.textContent = words[i]; b.classList.remove("out"); }, 350); }, 2200);
+  }
+  // Partikel-Netz im Kopfbereich (reagiert auf die Maus)
+  const hero = document.querySelector(".hero");
+  if (hero && !calm) {
+    const c = document.createElement("canvas"); c.id = "nxStars"; hero.prepend(c);
+    const x = c.getContext("2d"); let W, H, pts = [], mouse = { x: -999, y: -999 };
+    const size = () => { W = c.width = hero.offsetWidth * devicePixelRatio; H = c.height = hero.offsetHeight * devicePixelRatio;
+      const n = Math.min(90, Math.round(hero.offsetWidth / 16));
+      pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35 * devicePixelRatio, vy: (Math.random() - .5) * .35 * devicePixelRatio, r: (Math.random() * 1.6 + .6) * devicePixelRatio, c: Math.random() < .5 ? "167,139,250" : "103,232,249" })); };
+    size(); addEventListener("resize", size);
+    hero.addEventListener("mousemove", (e) => { const r = hero.getBoundingClientRect(); mouse = { x: (e.clientX - r.left) * devicePixelRatio, y: (e.clientY - r.top) * devicePixelRatio }; });
+    hero.addEventListener("mouseleave", () => mouse = { x: -999, y: -999 });
+    let vis = true; new IntersectionObserver((e) => vis = e[0].isIntersecting).observe(hero);
+    const L = 120 * devicePixelRatio;
+    (function draw() {
+      requestAnimationFrame(draw); if (!vis || document.hidden) return;
+      x.clearRect(0, 0, W, H);
+      for (const p of pts) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+        if (d < 140 * devicePixelRatio) { p.x += dx / d * 1.2; p.y += dy / d * 1.2; }
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fillStyle = "rgba(" + p.c + ",.8)"; x.fill();
+      }
+      for (let a = 0; a < pts.length; a++) for (let b = a + 1; b < pts.length; b++) {
+        const d = Math.hypot(pts[a].x - pts[b].x, pts[a].y - pts[b].y);
+        if (d < L) { x.strokeStyle = "rgba(139,92,246," + (0.28 * (1 - d / L)) + ")"; x.lineWidth = devicePixelRatio; x.beginPath(); x.moveTo(pts[a].x, pts[a].y); x.lineTo(pts[b].x, pts[b].y); x.stroke(); }
+      }
+    })();
+  }
+  // 3D-Neigung des App-Bildes
+  const wrap = document.querySelector(".shotwrap"), img = wrap && wrap.querySelector("img.shot");
+  if (wrap && !calm) {
+    wrap.addEventListener("mousemove", (e) => { const r = wrap.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      img.style.transform = `rotateY(${px * 10}deg) rotateX(${-py * 8}deg) scale(1.02)`; });
+    wrap.addEventListener("mouseleave", () => img.style.transform = "");
+  }
+  // Lichtschein, der der Maus folgt
+  document.querySelectorAll(".rows div, .faq details, .btn, .ltrack span, .dl .wrap").forEach((el) => {
+    el.classList.add("glow");
+    el.addEventListener("mousemove", (e) => { const r = el.getBoundingClientRect(); el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+  });
+  // Klick-Welle auf Knöpfen
+  document.querySelectorAll(".btn").forEach((b) => b.addEventListener("pointerdown", (e) => {
+    const r = b.getBoundingClientRect(), s = document.createElement("span"), d = Math.max(r.width, r.height);
+    s.className = "rip"; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    b.appendChild(s); setTimeout(() => s.remove(), 650);
+  }));
+  // Zahlen hochzählen
+  document.querySelectorAll(".stats b").forEach((el) => {
+    const m = el.textContent.match(/^(\d+)(.*)$/); if (!m || calm) return;
+    const end = +m[1], rest = m[2]; el.textContent = "0" + rest;
+    new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); const t0 = performance.now();
+      (function tick(t) { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + rest; if (k < 1) requestAnimationFrame(tick); })(t0); }).observe(el);
+  });
+}
+</script>
 </body>
 </html>
