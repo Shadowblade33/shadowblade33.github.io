@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>NexHub</title>
 <meta name="claude:search" content="Website für NexHub, ein kostenloses All-in-One-Gaming-Tool für Windows. Zeigt die Funktionen mit echten Bildschirmfotos (Spiele-Launcher, Clip-Recorder, Spielzeit, Controller-Fix, Game Mixer, Booster, Ping, Wrapped) und hat Knöpfe zum Download und zum Discord-Server. Dunkle Seite in Violett und Cyan, wie eine Produkt-Landingpage.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +39,7 @@ nav .btn{min-height:40px;padding:0 16px}
 <nav><div class="wrap">
   <a class="brand" href="#start"><img src="logo.png" alt="">NexHub</a>
   <div class="links"><a href="#funktionen">Funktionen</a><a href="#sicherheit">Sicherheit</a><a href="#download">Download</a><a href="#fragen">Fragen</a></div>
-  <a class="btn main" href="https://github.com/Shadowblade33/NexHub/releases/latest">Download</a>
+  <a rel="noopener noreferrer" class="btn main" href="https://github.com/Shadowblade33/NexHub/releases" data-dl>Download</a>
 </div></nav>
 
 <style>
@@ -55,10 +57,10 @@ nav .btn{min-height:40px;padding:0 16px}
     <h1>Alles fürs Zocken in einer App.</h1>
     <p>NexHub startet deine Spiele, nimmt Clips auf, zählt deine Spielzeit und repariert Stick-Drift – kostenlos für Windows.</p>
     <div class="row">
-      <a class="btn main" href="https://github.com/Shadowblade33/NexHub/releases/latest">Kostenlos herunterladen</a>
-      <a class="btn alt" href="https://discord.gg/uTK5jQVT4G">Discord beitreten</a>
+      <a rel="noopener noreferrer" class="btn main" href="https://github.com/Shadowblade33/NexHub/releases" data-dl>Kostenlos herunterladen</a>
+      <a rel="noopener noreferrer" class="btn alt" href="https://discord.gg/uTK5jQVT4G">Discord beitreten</a>
     </div>
-    <small>Windows 10 und 11 · Alpha-Version · ohne Konto</small>
+    <small><span id="ver">Neueste Version</span> · Windows 10 und 11 · ohne Konto</small>
   </div>
   <img class="shot" src="home.webp" alt="NexHub Startseite mit Spielzeit, Ping und zuletzt gespielten Spielen">
 </div></header>
@@ -119,9 +121,10 @@ nav .btn{min-height:40px;padding:0 16px}
   <img src="logo.png" alt="NexHub Logo">
   <h2>Hol dir NexHub.</h2>
   <p>Setup herunterladen, starten, fertig. Updates kommen automatisch.</p>
+  <p id="dlInfo" style="font-size:15px;margin-top:-18px"></p>
   <div class="row">
-    <a class="btn main" href="https://github.com/Shadowblade33/NexHub/releases/latest">Neueste Version auf GitHub</a>
-    <a class="btn alt" href="https://discord.gg/uTK5jQVT4G">Fragen? Ab in den Discord</a>
+    <a rel="noopener noreferrer" class="btn main" href="https://github.com/Shadowblade33/NexHub/releases" data-dl id="dlBig">Neueste Version herunterladen</a>
+    <a rel="noopener noreferrer" class="btn alt" href="https://discord.gg/uTK5jQVT4G">Fragen? Ab in den Discord</a>
   </div>
   <div class="need"><span>Windows 10 oder 11 (64 Bit)</span><span>Für Clips: ffmpeg (lädt NexHub selbst)</span><span>DualSense-Fix: ViGEmBus + HidHide (in NexHub mit 1 Klick)</span></div>
 </div></section>
@@ -146,7 +149,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </style>
 <footer><div class="wrap">
   <span class="sp">© 2026 ShadowBlade · NexHub ist ein privates Projekt und gehört zu keinem Spieleanbieter.</span>
-  <a href="https://github.com/Shadowblade33/NexHub">GitHub</a><a href="https://discord.gg/uTK5jQVT4G">Discord</a>
+  <a rel="noopener noreferrer" href="https://github.com/Shadowblade33/NexHub">GitHub</a><a rel="noopener noreferrer" href="https://discord.gg/uTK5jQVT4G">Discord</a>
 </div></footer>
 
 <script>
@@ -171,6 +174,26 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     ["Warum steht da Alpha?", "NexHub wird gerade aktiv weiterentwickelt. Fehler kannst du direkt in NexHub oder im Discord melden."],
     ["Wie bekomme ich Updates?", "NexHub prüft beim Start, ob es eine neue Version gibt, und aktualisiert sich selbst."],
   ];
+  // Neueste Version bei GitHub holen – bei jedem Besuch, auch Alpha-Versionen (Pre-releases).
+  // Ein Link wird nur übernommen, wenn er wirklich zu den NexHub-Releases gehört.
+  const OK = "https://github.com/Shadowblade33/NexHub/releases/download/";
+  fetch("https://api.github.com/repos/Shadowblade33/NexHub/releases?per_page=10", { headers: { Accept: "application/vnd.github+json" } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((list) => {
+      const rel = (Array.isArray(list) ? list : []).find((x) => !x.draft && (x.assets || []).some((a) => /\.(exe|zip)$/i.test(a.name || "")));
+      if (!rel) return;
+      const assets = rel.assets || [];
+      const pick = assets.find((a) => /setup.*\.exe$/i.test(a.name || "")) || assets.find((a) => /\.zip$/i.test(a.name || ""));
+      const url = pick && String(pick.browser_download_url || "");
+      if (!url.startsWith(OK)) return;
+      const v = String(rel.tag_name || "").replace(/^v/i, "").replace(/-alpha$/i, " Alpha");
+      document.querySelectorAll("[data-dl]").forEach((a) => (a.href = url));
+      document.getElementById("ver").textContent = "Version " + v;
+      const when = rel.published_at ? new Date(rel.published_at).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }) : "";
+      document.getElementById("dlInfo").textContent = "NexHub " + v + (when ? " vom " + when : "") + " · " + pick.name;
+    })
+    .catch(() => {}); // ohne Antwort bleibt der Link zur Versionsliste
+
   document.getElementById("qa").innerHTML = Q.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 }
 </script>
