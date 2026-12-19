@@ -197,5 +197,42 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   document.getElementById("qa").innerHTML = Q.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 }
 </script>
+<style>
+/* ---------- Animationen (dezent; aus bei "weniger Bewegung") ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+.hero::before{width:520px;height:520px;background:#7c3aed;top:-180px;left:-120px;animation:nxBlobA 16s ease-in-out infinite alternate}
+.hero::after{width:440px;height:440px;background:#0891b2;bottom:-200px;right:-80px;opacity:.45;animation:nxBlobB 19s ease-in-out infinite alternate}
+@keyframes nxBlobA{to{transform:translate(220px,120px) scale(1.15)}}
+@keyframes nxBlobB{to{transform:translate(-260px,-90px) scale(1.2)}}
+.hero img.shot{animation:nxFloat 7s ease-in-out infinite}
+@keyframes nxFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hero h1{background:linear-gradient(100deg,#f3f0ff 0%,#f3f0ff 40%,#c4b5fd 50%,#67e8f9 55%,#f3f0ff 65%,#f3f0ff 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:nxShine 7s ease-in-out infinite}
+@keyframes nxShine{0%,60%{background-position:100% 0}100%{background-position:0 0}}
+.btn.main{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn.main::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffffb0,transparent);transform:skewX(-20deg);animation:nxSweep 4.5s ease-in-out infinite}
+@keyframes nxSweep{0%,70%{left:-60%}100%{left:130%}}
+.btn:hover{transform:translateY(-2px)}.btn.main:hover{box-shadow:0 10px 30px #22d3ee55}
+nav .brand img{animation:nxGlow 3.5s ease-in-out infinite}
+@keyframes nxGlow{0%,100%{box-shadow:0 0 0 2px #8b5cf6,0 0 0 #8b5cf600}50%{box-shadow:0 0 0 2px #8b5cf6,0 0 18px #8b5cf6aa}}
+.f img.shot{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}.f img.shot:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 40px 90px #000a,0 0 0 1px #8b5cf666}
+/* Beim Scrollen hereingleiten (nur wenn JavaScript läuft) */
+.nx-js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.nx-js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.nx-js .rv{opacity:1;transform:none}.hero h1{color:var(--ink);background:none}}
+</style>
+<script>
+{
+  document.documentElement.classList.add("nx-js");
+  const els = document.querySelectorAll(".f, .safe .wrap > *, .dl .wrap > *, .faq details, .feat h2, .feat .lead");
+  els.forEach((e) => e.classList.add("rv"));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach((e) => io.observe(e));
+  } else els.forEach((e) => e.classList.add("in"));
+  setTimeout(() => els.forEach((e) => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add("in"); }), 60);
+}
+</script>
 </body>
 </html>
