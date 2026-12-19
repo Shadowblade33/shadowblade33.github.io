@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://api.github.com; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>NexHub</title>
 <meta name="claude:search" content="Website für NexHub, ein kostenloses All-in-One-Gaming-Tool für Windows. Zeigt die Funktionen mit echten Bildschirmfotos (Spiele-Launcher, Clip-Recorder, Spielzeit, Controller-Fix, Game Mixer, Booster, Ping, Wrapped) und hat Knöpfe zum Download und zum Discord-Server. Dunkle Seite in Violett und Cyan, wie eine Produkt-Landingpage.">
@@ -85,7 +85,7 @@ nav .btn{min-height:40px;padding:0 16px}
 </style>
 <nav><div class="wrap">
   <a class="brand" href="#start"><img src="logo.png" alt="">NexHub</a>
-  <div class="links"><a href="#funktionen">Funktionen</a><a href="#sicherheit">Sicherheit</a><a href="#download">Download</a><a href="#fragen">Fragen</a></div>
+  <div class="links"><a href="#trailer">Trailer</a><a href="#funktionen">Funktionen</a><a href="#sicherheit">Sicherheit</a><a href="#download">Download</a><a href="#fragen">Fragen</a></div>
   <a rel="noopener noreferrer" class="btn main" href="https://github.com/Shadowblade33/NexHub/releases" data-dl>Download</a>
 </div></nav>
 
@@ -119,6 +119,33 @@ nav .btn{min-height:40px;padding:0 16px}
 </div></header>
 
 <div class="lstrip"><p>ALLE DEINE SPIELE – EIN LAUNCHER</p><div class="ltrack"><span>Steam</span><span>Epic Games</span><span>GOG</span><span>Ubisoft Connect</span><span>EA app</span><span>Battle.net</span><span>Riot Games</span><span>Rockstar</span><span>Xbox</span><span>Steam</span><span>Epic Games</span><span>GOG</span><span>Ubisoft Connect</span><span>EA app</span><span>Battle.net</span><span>Riot Games</span><span>Rockstar</span><span>Xbox</span></div></div>
+<style>
+.tr{padding:80px 0 40px;text-align:center}
+.tr h2{font-size:clamp(30px,3.6vw,46px);margin:0 0 10px}
+.tr p{color:var(--dim);font-size:18px;margin:0 0 30px}
+.vbox{position:relative;max-width:980px;margin:0 auto;border-radius:22px;padding:2px;background:linear-gradient(120deg,#8b5cf6,#22d3ee,#ec4899,#8b5cf6);background-size:300% 300%;animation:nxBorder 8s linear infinite;box-shadow:0 30px 90px #000a,0 0 80px #8b5cf644}
+.vbox video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;background:#05030b}
+.vplay{position:absolute;inset:2px;border:0;border-radius:20px;cursor:pointer;background:#05030b55;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.vplay span{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;color:#0b0618;padding-left:6px;
+  background:linear-gradient(135deg,#a855f7,#22d3ee);box-shadow:0 0 0 10px #ffffff14,0 0 60px #a855f7aa;animation:nxPulse 2.2s ease-in-out infinite}
+.vplay:hover{background:#05030b22}.vplay:hover span{transform:scale(1.08)}
+.vplay em{position:absolute;bottom:30px;left:0;right:0;font-style:normal;font-weight:700;color:#fff;font-size:15px;letter-spacing:.5px}
+@keyframes nxPulse{50%{box-shadow:0 0 0 18px #ffffff0a,0 0 90px #a855f7cc}}
+</style>
+<section class="tr" id="trailer"><div class="wrap">
+  <h2>Sieh NexHub in Aktion.</h2>
+  <p>Eine Minute – alles, was NexHub kann.</p>
+  <div class="vbox">
+    <video id="nxVid" src="trailer.mp4" poster="trailer.webp" preload="none" playsinline></video>
+    <button class="vplay" id="nxPlay" aria-label="Trailer abspielen"><span>▶</span><em>Trailer ansehen · mit Ton</em></button>
+  </div>
+</div></section>
+<script>
+{const v=document.getElementById("nxVid"),b=document.getElementById("nxPlay");
+b.onclick=()=>{b.style.display="none";v.controls=true;v.play();};
+v.addEventListener("ended",()=>{b.style.display="";});}
+</script>
+
 
 <style>
 .feat{padding:96px 0}
