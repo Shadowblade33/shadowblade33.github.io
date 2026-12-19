@@ -23,6 +23,53 @@ a{color:inherit}
 img.shot{width:100%;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px #0009}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* ---------- Verschönerung ---------- */
+body{background:radial-gradient(#ffffff0a 1px,transparent 1px) 0 0/28px 28px,var(--bg)}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:5px 14px 5px 5px;border-radius:999px;background:#ffffff0d;border:1px solid #8b5cf655;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,background .2s}
+.pill span{padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#22d3ee);color:#0b0618;font-size:12px;font-weight:800;letter-spacing:.5px}
+.pill:hover{border-color:#22d3ee;background:#22d3ee14}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats div b{display:block;font:800 26px Sora,sans-serif;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats div small{margin:0;color:var(--dim);font-size:13px}
+.shotwrap{position:relative}
+.shotwrap img.shot{box-shadow:0 30px 90px #000a,0 0 0 1px #8b5cf655,0 0 60px #8b5cf633}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#1a1036e6;border:1px solid #8b5cf666;backdrop-filter:blur(8px);box-shadow:0 14px 34px #0009;font-size:14px;font-weight:600;white-space:nowrap;animation:nxFloat 6s ease-in-out infinite}
+.chip i{font-style:normal;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c3aed,#22d3ee);font-size:15px}
+.hero .chip small{display:block;margin:2px 0 0;font-size:11.5px;color:var(--dim);font-weight:500}
+.chip.c1{left:-26px;bottom:16%;animation-delay:-1s}.chip.c2{right:-18px;top:10%;animation-delay:-3s}.chip.c3{right:8%;bottom:-22px;animation-delay:-5s}
+@media(max-width:900px){.chip{display:none}}
+/* Launcher-Band */
+.lstrip{border-bottom:1px solid var(--line);background:#0b0718;padding:22px 0;overflow:hidden;position:relative}
+.lstrip::before,.lstrip::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:1;pointer-events:none}
+.lstrip::before{left:0;background:linear-gradient(90deg,#0b0718,transparent)}.lstrip::after{right:0;background:linear-gradient(270deg,#0b0718,transparent)}
+.lstrip p{margin:0 0 14px;text-align:center;color:var(--dim);font-size:13px;letter-spacing:1.5px;font-weight:600}
+.ltrack{display:flex;gap:14px;width:max-content;animation:nxRun 32s linear infinite}
+.ltrack span{padding:9px 18px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);font-weight:600;color:#ddd6fe;white-space:nowrap}
+@keyframes nxRun{to{transform:translateX(-50%)}}
+/* Funktionen */
+.f .tag{padding:5px 12px;border-radius:999px;background:#22d3ee14;border:1px solid #22d3ee44;font-size:12.5px}
+.f h3{font-size:30px}
+.f li{list-style:none;position:relative;padding-left:4px}.f ul{padding-left:22px}
+.f li::before{content:"✓";position:absolute;left:-20px;color:var(--cy);font-weight:800}
+.f img.shot{box-shadow:0 30px 80px #0009,0 0 0 1px #8b5cf644,0 0 50px #8b5cf622}
+/* Sicherheit */
+.rows div{border:1px solid transparent;transition:border-color .2s,transform .2s}
+.rows div:hover{border-color:#22d3ee55;transform:translateX(4px)}
+.rows span::before{content:"🛡️";margin-right:10px}
+/* Download-Karte */
+.dl .wrap{position:relative;max-width:900px;padding:64px 28px;border-radius:28px;background:linear-gradient(#140c2e,#140c2e) padding-box,linear-gradient(120deg,#8b5cf6,#22d3ee,#ec4899,#8b5cf6) border-box;border:2px solid transparent;background-size:100% 100%,300% 300%;animation:nxBorder 8s linear infinite;box-shadow:0 30px 90px #0008,0 0 80px #8b5cf633}
+@keyframes nxBorder{to{background-position:0 0,300% 0}}
+.dl img{animation:nxGlow 3.5s ease-in-out infinite}
+/* Fragen */
+.faq details{border:1px solid transparent;transition:border-color .2s}
+.faq details[open]{border-color:#8b5cf666}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--cy);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.ltrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+</style>
 </head>
 <body>
 
@@ -54,6 +101,7 @@ nav .btn{min-height:40px;padding:0 16px}
 </style>
 <header class="hero" id="start"><div class="wrap">
   <div>
+    <a class="pill" href="#funktionen"><span>NEU</span>Steam-Erfolge &amp; neues Dock →</a>
     <h1>Alles fürs Zocken in einer App.</h1>
     <p>NexHub startet deine Spiele, nimmt Clips auf, zählt deine Spielzeit und repariert Stick-Drift – kostenlos für Windows.</p>
     <div class="row">
@@ -61,9 +109,16 @@ nav .btn{min-height:40px;padding:0 16px}
       <a rel="noopener noreferrer" class="btn alt" href="https://discord.gg/uTK5jQVT4G">Discord beitreten</a>
     </div>
     <small><span id="ver">Neueste Version</span> · Windows 10 und 11 · ohne Konto</small>
+    <div class="stats"><div><b>8</b><small>Tools in einer App</small></div><div><b>0 €</b><small>für immer kostenlos</small></div><div><b>9</b><small>Launcher an einem Ort</small></div></div>
   </div>
-  <img class="shot" src="home.webp" alt="NexHub Startseite mit Spielzeit, Ping und zuletzt gespielten Spielen">
+  <div class="shotwrap"><img class="shot" src="home.webp" alt="NexHub Startseite mit Spielzeit, Ping und zuletzt gespielten Spielen">
+    <div class="chip c1"><i>🎬</i><div>Clip gespeichert<small>die letzten 30 Sekunden</small></div></div>
+    <div class="chip c2"><i>📶</i><div>Ping 14 ms<small>Verbindung sehr gut</small></div></div>
+    <div class="chip c3"><i>🏆</i><div>66 / 88 Erfolge<small>Rocket League</small></div></div>
+  </div>
 </div></header>
+
+<div class="lstrip"><p>ALLE DEINE SPIELE – EIN LAUNCHER</p><div class="ltrack"><span>Steam</span><span>Epic Games</span><span>GOG</span><span>Ubisoft Connect</span><span>EA app</span><span>Battle.net</span><span>Riot Games</span><span>Rockstar</span><span>Xbox</span><span>Steam</span><span>Epic Games</span><span>GOG</span><span>Ubisoft Connect</span><span>EA app</span><span>Battle.net</span><span>Riot Games</span><span>Rockstar</span><span>Xbox</span></div></div>
 
 <style>
 .feat{padding:96px 0}
