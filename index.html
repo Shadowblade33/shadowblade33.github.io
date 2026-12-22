@@ -296,10 +296,37 @@ v.addEventListener("ended",()=>{b.style.display="";});}
 .faq summary{cursor:pointer;font-weight:600;padding:18px 0;min-height:44px}
 .faq details p{margin:0 0 18px;color:var(--dim)}
 </style>
-<section class="faq" id="fragen"><div class="wrap" style="max-width:860px">
-  <h2>Häufige Fragen</h2>
-  <div id="qa"></div>
-</div></section>
+<style>
+.faq .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:start}
+.faq .side{position:sticky;top:96px}
+.faq .side p{color:var(--dim);font-size:17px;margin:14px 0 26px}
+.help{padding:24px;border-radius:20px;background:linear-gradient(115deg,#a855f71f,#ffffff00 40%),linear-gradient(160deg,#ffffff0a,#ffffff02 45%,#00000040),#0c0a13d9;border:1px solid #a855f744;box-shadow:inset 0 1px 0 #ffffff22,0 18px 44px #0008}
+.help b{display:block;font:800 20px Sora,sans-serif;margin:10px 0 6px}
+.help span{color:var(--dim);font-size:15px;display:block;margin-bottom:18px}
+.help i{font-style:normal;font-size:30px}
+.faq .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.faq .facts div{flex:1;min-width:110px;padding:14px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff14;text-align:center}
+.faq .facts b{display:block;font:800 22px Sora,sans-serif;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.faq .facts small{color:var(--dim);font-size:12.5px}
+.qcat{margin:26px 0 10px;font-size:12.5px;letter-spacing:1.5px;font-weight:700;color:#c4b5fd;text-transform:uppercase}
+.qcat:first-child{margin-top:0}
+.faq details{transition:border-color .2s,background .2s}
+.faq details:hover{border-color:#a855f744}
+.faq details p{animation:qIn .25s ease}
+@keyframes qIn{from{opacity:0;transform:translateY(-4px)}}
+.qsearch{margin-bottom:22px}.qsearch input{width:100%;height:50px;padding:0 18px;border-radius:14px;border:1px solid #ffffff22;background:#ffffff0a;color:var(--ink);font:500 16px Inter,sans-serif;outline:none;box-shadow:inset 0 1px 0 #ffffff14}.qsearch input:focus{border-color:#a855f7;box-shadow:0 0 0 3px #a855f733}.qnone{color:var(--dim)}
+@media(max-width:900px){.faq .grid{grid-template-columns:minmax(0,1fr);gap:28px}.faq .side{position:static}}
+</style>
+<section class="faq" id="fragen"><div class="wrap"><div class="grid">
+  <div class="side">
+    <h2>Häufige Fragen</h2>
+    <p>Alles Wichtige zu NexHub – kurz erklärt. Klick auf eine Frage, um die Antwort zu sehen.</p>
+    <div class="help"><i>💬</i><b>Deine Frage ist nicht dabei?</b><span>Frag direkt im Discord – dort helfen wir dir schnell weiter, und dort gibt es auch alle Neuigkeiten.</span>
+      <a rel="noopener noreferrer" class="btn main" href="https://discord.gg/uTK5jQVT4G">Discord beitreten</a></div>
+    <div class="facts"><div><b>0 €</b><small>kostenlos</small></div><div><b>34</b><small>Antworten</small></div><div><b>9</b><small>Launcher</small></div></div>
+  </div>
+  <div><div class="qsearch"><input id="qs" type="search" placeholder="🔍  Frage suchen … (z. B. Clips, Bann, Updates)" aria-label="Frage suchen"></div><div id="qa"></div><p class="qnone" id="qnone" hidden>Nichts gefunden – frag einfach im Discord.</p></div>
+</div></div></section>
 
 <style>
 footer{padding:36px 0;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
@@ -329,12 +356,175 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <div class="f"><div class="txt"><span class="tag">${esc(tag)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p><ul>${li.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
     <img class="shot" loading="lazy" src="${img}.webp" alt="${esc(alt)}"></div>`).join("");
   const Q = [
-    ["Kostet NexHub etwas?", "Nein. NexHub ist kostenlos, ohne Abo und ohne Konto."],
-    ["Kann ich wegen NexHub gebannt werden?", "NexHub liest keinen Spielspeicher, verändert keine Spieldateien und schleust keinen Code ein. Mit dem Anti-Cheat-Modus werden Spiele mit Anti-Cheat nicht einmal geöffnet – NexHub erkennt sie nur am Namen."],
-    ["Welche Controller gehen?", "Der Stick-Drift-Fix ist für den PlayStation-5-Controller (DualSense) gebaut, per USB oder Bluetooth."],
-    ["Warum steht da Alpha?", "NexHub wird gerade aktiv weiterentwickelt. Fehler kannst du direkt in NexHub oder im Discord melden."],
-    ["Wie bekomme ich Updates?", "NexHub prüft beim Start, ob es eine neue Version gibt, und aktualisiert sich selbst."],
-  ];
+    [
+    "#",
+    "Allgemein"
+    ],
+    [
+    "Was ist NexHub?",
+    "Eine kostenlose App für Windows, die alles fürs Zocken an einem Ort hat: Spiele-Launcher, Clip-Aufnahme mit Editor, Spielzeit-Statistik, Steam-Erfolge, Ping-Anzeige, Game-Booster, Sound-Mixer und einen Fix für Stick-Drift."
+    ],
+    [
+    "Kostet NexHub etwas?",
+    "Nein. NexHub ist komplett kostenlos – ohne Abo, ohne Werbung, ohne Kauf im Programm und ohne Konto."
+    ],
+    [
+    "Wer steckt hinter NexHub?",
+    "NexHub ist ein privates Projekt von ShadowBlade und gehört zu keinem Spieleanbieter. Im Discord kannst du direkt mitreden und Wünsche äußern."
+    ],
+    [
+    "Warum steht da „Alpha“?",
+    "NexHub wird gerade aktiv weiterentwickelt und bekommt oft neue Funktionen. Dabei kann auch mal ein Fehler auftauchen – den kannst du mit einem Klick melden."
+    ],
+    [
+    "Auf welchen PCs läuft NexHub?",
+    "Auf Windows 10 und Windows 11 (64 Bit). Für Mac, Linux, Konsolen oder Handy gibt es NexHub nicht."
+    ],
+    [
+    "Gibt es NexHub auf Englisch?",
+    "Ja. Im Menü oben rechts kannst du jederzeit zwischen Deutsch und Englisch wechseln."
+    ],
+    [
+    "#",
+    "Installieren & Starten"
+    ],
+    [
+    "Wie installiere ich NexHub?",
+    "Lade das Setup herunter und starte es – fertig. NexHub legt einen Eintrag im Startmenü an, auf Wunsch auch auf dem Desktop. Admin-Rechte brauchst du dafür nicht."
+    ],
+    [
+    "Windows warnt beim Start – ist das ein Virus?",
+    "Nein. Windows warnt bei neuen Programmen, die noch nicht viele Leute heruntergeladen haben. Klick auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Lade NexHub aber immer nur über diese Seite oder GitHub herunter."
+    ],
+    [
+    "Wie deinstalliere ich NexHub?",
+    "Über die Windows-Einstellungen → Apps → NexHub → Deinstallieren, wie jedes andere Programm."
+    ],
+    [
+    "Wo speichert NexHub meine Daten?",
+    "Einstellungen und Statistiken liegen in deinem Benutzerordner unter %APPDATA%\\NexHub, deine Clips unter Videos\\NexHub Clips."
+    ],
+    [
+    "Startet NexHub mit Windows?",
+    "Nur wenn du es willst – du kannst es in den Einstellungen einschalten. Wenn du das Fenster schließt, kann NexHub unten rechts im Tray weiterlaufen, z. B. für den Controller-Fix."
+    ],
+    [
+    "#",
+    "Sicherheit & Daten"
+    ],
+    [
+    "Kann ich wegen NexHub gebannt werden?",
+    "NexHub liest keinen Spielspeicher, verändert keine Spieldateien und schleust keinen Code in Spiele ein. Mit dem Anti-Cheat-Modus werden Spiele mit Vanguard, EasyAntiCheat, BattlEye oder FACEIT komplett in Ruhe gelassen."
+    ],
+    [
+    "Werden meine Daten irgendwohin geschickt?",
+    "Deine Spielzeit, Clips und Einstellungen bleiben auf deinem PC. Aus dem Internet holt NexHub nur öffentliche Infos, z. B. Spielnamen, Spielbilder und die aktuellen Gratis-Spiele. Deine IP-Adresse und dein PC-Name werden nie mitgeschickt."
+    ],
+    [
+    "Brauche ich ein Konto oder einen Steam-API-Schlüssel?",
+    "Nein, beides nicht. Spielstunden, Erfolge und Freunde liest NexHub ohne Schlüssel – du musst nichts einrichten."
+    ],
+    [
+    "#",
+    "Spiele & Spielzeit"
+    ],
+    [
+    "Welche Launcher erkennt NexHub?",
+    "Steam, Epic Games, GOG, Ubisoft Connect, EA app, Battle.net, Riot Games, Rockstar und Xbox. Deine Spiele findet NexHub von selbst."
+    ],
+    [
+    "Ein Spiel fehlt – was tun?",
+    "In der Bibliothek kannst du jedes Spiel mit „+ Spiel hinzufügen“ selbst eintragen, auch Spiele ohne Launcher."
+    ],
+    [
+    "Wie zählt NexHub meine Spielzeit?",
+    "NexHub erkennt, welches Spiel gerade läuft, und zählt mit – auch Tage, Uhrzeiten und Serien. Deine bisherigen Steam-Stunden werden beim ersten Start übernommen, damit nichts bei null anfängt."
+    ],
+    [
+    "Zeigt NexHub meine Steam-Erfolge?",
+    "Ja. Unter „Erfolge“ siehst du alle Steam-Erfolge deiner Spiele, die zuletzt freigeschalteten und wie viel Prozent du schon hast."
+    ],
+    [
+    "Was sind Abzeichen und Wrapped?",
+    "Abzeichen sind kleine Ziele (z. B. 100 Stunden gespielt oder 7 Tage in Folge). Wrapped ist dein Gaming-Jahr als Story zum Anschauen und Teilen – und jede Woche gibt es einen kurzen Rückblick."
+    ],
+    [
+    "Wie bekomme ich die Gratis-Spiele?",
+    "NexHub zeigt dir, was es gerade bei Epic, Steam und GOG kostenlos gibt, auch Gratis-DLCs. Ein Klick öffnet den Shop – dort holst du dir das Spiel ab. Auf Wunsch meldet NexHub neue Gratis-Spiele unten rechts."
+    ],
+    [
+    "#",
+    "Clips"
+    ],
+    [
+    "Wie speichere ich einen Clip?",
+    "NexHub nimmt im Hintergrund die letzten Sekunden auf. Drück F9, und die letzten 30 Sekunden werden als Clip gespeichert. Taste und Länge kannst du ändern."
+    ],
+    [
+    "Wo finde ich meine Clips?",
+    "Im Ordner Videos\\NexHub Clips und in NexHub unter „Clips“. Dort kannst du sie ansehen, umbenennen und im eingebauten Editor schneiden."
+    ],
+    [
+    "Muss ich für Clips noch etwas installieren?",
+    "Nein. NexHub lädt das nötige Aufnahme-Programm (ffmpeg) beim ersten Mal selbst herunter."
+    ],
+    [
+    "#",
+    "Im Spiel"
+    ],
+    [
+    "Gibt es eine Anzeige im Spiel?",
+    "Ja, das Mini-Overlay: Spielzeit, Ping und Uhr in einer Ecke deines Spiels. Ein- und ausblenden mit F8."
+    ],
+    [
+    "Was macht der Tracker?",
+    "Für Valorant und Rocket League zeigt NexHub deinen Rang, deine Matches und Statistiken – auch als Overlay im Spiel (Alt+T)."
+    ],
+    [
+    "Was macht der Game-Booster?",
+    "Er zeigt Programme, die im Hintergrund Leistung fressen, und schließt sie auf Wunsch. Spiele, Launcher und Anti-Cheat werden dabei nie angefasst."
+    ],
+    [
+    "Was zeigt der Ping?",
+    "Wie schnell deine Verbindung gerade ist – live oben in NexHub und im Overlay. So merkst du sofort, wenn das Internet hakt."
+    ],
+    [
+    "Kann ich NexHub vom Handy steuern?",
+    "Ja. Mit der Handy-Fernbedienung (QR-Code in NexHub scannen) kannst du z. B. Clips speichern oder den Booster starten, während du spielst."
+    ],
+    [
+    "#",
+    "Controller & Sound"
+    ],
+    [
+    "Welche Controller gehen?",
+    "Der Stick-Drift-Fix ist für den PlayStation-5-Controller (DualSense) gebaut, per USB oder Bluetooth. Andere Controller funktionieren ganz normal weiter."
+    ],
+    [
+    "Was macht der Game-Mixer?",
+    "Du stellst die Lautstärke für jedes Programm einzeln ein – z. B. Spiel leiser und Discord lauter."
+    ],
+    [
+    "Wie zeige ich auf Discord, was ich spiele?",
+    "Schalte auf der Startseite „Discord-Status“ ein. Dafür muss die Discord-App auf deinem PC offen sein."
+    ],
+    [
+    "#",
+    "Updates & Hilfe"
+    ],
+    [
+    "Wie bekomme ich Updates?",
+    "NexHub schaut beim Start nach einer neuen Version und aktualisiert sich mit einem Klick selbst. Was neu ist, steht oben unter „Updates“."
+    ],
+    [
+    "Bremst NexHub meine Spiele aus?",
+    "Nein, NexHub ist sparsam gebaut. Beim Zocken laufen Animationen nicht weiter, und wie viel CPU und Arbeitsspeicher NexHub braucht, siehst du live unter „Overlay & Schutz“."
+    ],
+    [
+    "Wo melde ich einen Fehler oder einen Wunsch?",
+    "In NexHub über „Fehler melden“ (Menü oben rechts → Log) oder direkt in unserem Discord. Wünsche für neue Funktionen sind dort immer willkommen."
+    ]
+    ];
   // Neueste Version bei GitHub holen – bei jedem Besuch, auch Alpha-Versionen (Pre-releases).
   // Ein Link wird nur übernommen, wenn er wirklich zu den NexHub-Releases gehört.
   const OK = "https://github.com/Shadowblade33/NexHub/releases/download/";
@@ -355,7 +545,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     })
     .catch(() => {}); // ohne Antwort bleibt der Link zur Versionsliste
 
-  document.getElementById("qa").innerHTML = Q.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  document.getElementById("qa").innerHTML = Q.map(([q, a]) => q === "#" ? `<div class="qcat">${esc(a)}</div>` : `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  { // Suche: zeigt nur passende Fragen (und deren Themen-Überschrift)
+    const qs = document.getElementById("qs"), qa = document.getElementById("qa"), none = document.getElementById("qnone");
+    qs.addEventListener("input", () => {
+      const t = qs.value.trim().toLowerCase(); let hits = 0, cat = null, catHit = false;
+      const flush = () => { if (cat) cat.hidden = !catHit; };
+      for (const el of qa.children) {
+        if (el.classList.contains("qcat")) { flush(); cat = el; catHit = false; continue; }
+        const ok = !t || el.textContent.toLowerCase().includes(t);
+        el.hidden = !ok; if (ok) { hits++; catHit = true; }
+        el.open = !!t && ok && t.length > 2 && hits <= 3;
+      }
+      flush(); none.hidden = hits > 0;
+    });
+  }
 }
 </script>
 <style>
